@@ -1,8 +1,8 @@
-FROM golang:1.22-alpine
+FROM golang:1.24-alpine
 
 WORKDIR /app
 
-COPY go.mod ./
+COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
@@ -10,5 +10,4 @@ COPY . .
 RUN go build -o app ./cmd
 
 EXPOSE 8080
-
 CMD ["./app"]
